@@ -1,72 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MENU_DATA } from '../data/content';
 import { BrassOrnament } from './Icons';
 
 export function MenuSection() {
   const [activeTab, setActiveTab] = useState(MENU_DATA.categories[0].id);
-  const [hoveredImage, setHoveredImage] = useState(null);
-  const previewRef = useRef(null);
-  const targetPos = useRef({ x: 0, y: 0 });
-  const currentPos = useRef({ x: 0, y: 0 });
 
   const currentCategory =
     MENU_DATA.categories.find((cat) => cat.id === activeTab) || MENU_DATA.categories[0];
-
-  // Smooth RAF cursor follower for floating menu preview image (desktop only)
-  useEffect(() => {
-    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isCoarse || reduced) return;
-
-    let rafId = null;
-
-    const tick = () => {
-      currentPos.current.x += (targetPos.current.x - currentPos.current.x) * 0.14;
-      currentPos.current.y += (targetPos.current.y - currentPos.current.y) * 0.14;
-
-      if (previewRef.current) {
-        const offsetX = currentPos.current.x > window.innerWidth * 0.68 ? -204 : 44;
-        const offsetY = currentPos.current.y > window.innerHeight * 0.65 ? -215 : 28;
-        previewRef.current.style.transform = `translate3d(${currentPos.current.x + offsetX}px, ${
-          currentPos.current.y + offsetY
-        }px, 0)`;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const handleRowMove = (e) => {
-    targetPos.current.x = e.clientX;
-    targetPos.current.y = e.clientY;
-  };
 
   return (
     <section
       id="menu"
       className="paper-grain relative bg-[#F3E9DA] text-[#1E120C] py-24 sm:py-32 lg:py-36 border-y border-[#B98A4A]/35"
     >
-      {/* Floating Cursor-Follow Photo Preview (Desktop only) */}
-      <div
-        ref={previewRef}
-        aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-40 hidden lg:block h-52 w-40 overflow-hidden border border-[#B98A4A] bg-[#1E120C] shadow-2xl transition-opacity duration-300 will-change-transform ${
-          hoveredImage ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        {hoveredImage && (
-          <img
-            src={hoveredImage.image}
-            alt=""
-            className="editorial-photo h-full w-full object-cover"
-          />
-        )}
-      </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         {/* Header */}
@@ -128,17 +75,11 @@ export function MenuSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            onMouseLeave={() => setHoveredImage(null)}
             className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-2"
           >
             {currentCategory.items.map((item) => (
               <div
                 key={item.name}
-                onMouseEnter={(e) => {
-                  targetPos.current = { x: e.clientX, y: e.clientY };
-                  setHoveredImage(item);
-                }}
-                onMouseMove={handleRowMove}
                 className="group border-b border-[#B98A4A]/25 py-5 transition-colors hover:border-[#B98A4A]"
               >
                 <div className="flex items-baseline gap-3">
@@ -170,9 +111,6 @@ export function MenuSection() {
               {MENU_DATA.note}
             </span>
           </div>
-          <span className="hidden lg:inline tracking-[0.2em] uppercase text-[11px] text-[#3B2417]/60">
-            Hover any pour to preview
-          </span>
         </div>
       </div>
     </section>

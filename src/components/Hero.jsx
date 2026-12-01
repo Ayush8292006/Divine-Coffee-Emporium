@@ -19,32 +19,18 @@ export function Hero({ ready, lenisRef }) {
     if (reduced) return;
 
     const ctx = gsap.context(() => {
-      // Slow cinematic Ken Burns zoom on hero image
+      // Subtle slow zoom on hero background
       gsap.fromTo(
         bgImgRef.current,
-        { scale: 1.02 },
+        { scale: 1.01 },
         {
-          scale: 1.12,
-          duration: 18,
+          scale: 1.07,
+          duration: 20,
           ease: 'none',
           repeat: -1,
           yoyo: true,
         }
       );
-
-      // Scroll-scrubbed shrink into a framed emporium window as next section overlaps
-      gsap.to(frameRef.current, {
-        scale: 0.91,
-        yPercent: 4,
-        borderRadius: '2px',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -97,10 +83,10 @@ export function Hero({ ready, lenisRef }) {
       ref={sectionRef}
       className="relative h-[100svh] min-h-[640px] w-full bg-[#1E120C] overflow-hidden"
     >
-      {/* Sticky framed viewport that shrinks slightly on scroll */}
+      {/* Full-bleed hero viewport */}
       <div
         ref={frameRef}
-        className="relative h-full w-full overflow-hidden border border-[#B98A4A]/25 will-change-transform origin-center"
+        className="relative h-full w-full overflow-hidden"
       >
         {/* Background photography with warm editorial grading */}
         <img
@@ -111,7 +97,7 @@ export function Hero({ ready, lenisRef }) {
           className="editorial-photo-dark absolute inset-0 h-full w-full object-cover will-change-transform"
         />
 
-        {/* Editorial warm espresso vignette (no generic gradients) */}
+        {/* Editorial warm espresso vignette */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[#1E120C]/55"
@@ -123,12 +109,6 @@ export function Hero({ ready, lenisRef }) {
             background:
               'linear-gradient(180deg, rgba(30,18,12,0.72) 0%, rgba(30,18,12,0.34) 45%, rgba(30,18,12,0.86) 100%)',
           }}
-        />
-
-        {/* Inner Brass Hairline Frame */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-4 sm:inset-7 border border-[#B98A4A]/25"
         />
 
         {/* Main Content Grid */}

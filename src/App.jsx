@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
-import { CustomCursor } from './components/CustomCursor';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -75,7 +74,6 @@ export default function App() {
         Skip to content
       </a>
 
-      <CustomCursor />
       <Preloader onComplete={handlePreloaderComplete} />
       <Navbar lenisRef={lenisRef} />
 
